@@ -61,6 +61,49 @@ document.addEventListener("DOMContentLoaded", () => {
     contestsContainer.parentNode.insertBefore(banner, contestsContainer);
   }
 
+  // ── Rate Us Feature ─────────────────────────────────────────────────────
+
+  const ratingCard = document.getElementById("rating-card");
+  const btnRateStore = document.getElementById("btn-rate-store");
+  const btnCloseRating = document.getElementById("btn-close-rating");
+  const btnDontShow = document.getElementById("btn-dont-show");
+
+  function handleRatingComplete() {
+    chrome.storage.local.set({ has_rated: true });
+    ratingCard.style.display = "none";
+  }
+
+  function dismissForNow() {
+    const nextTime = Date.now() + 7 * 24 * 60 * 60 * 1000;
+    chrome.storage.local.set({ next_prompt_time: nextTime });
+    ratingCard.style.display = "none";
+  }
+
+  function checkRatingPrompt() {
+    chrome.storage.local.get(["usage_count", "has_rated", "next_prompt_time"], (result) => {
+      if (result.has_rated) return;
+
+      const usageCount = (result.usage_count || 0) + 1;
+      chrome.storage.local.set({ usage_count: usageCount });
+
+      const nextTime = result.next_prompt_time || 0;
+      const now = Date.now();
+
+      if (usageCount >= 5 && now > nextTime) {
+        ratingCard.style.display = "flex";
+      }
+    });
+  }
+
+  if (ratingCard) {
+    btnRateStore.addEventListener("click", () => {
+      handleRatingComplete();
+    });
+
+    btnCloseRating.addEventListener("click", dismissForNow);
+    btnDontShow.addEventListener("click", handleRatingComplete);
+  }
+
   // ── Load & Render ───────────────────────────────────────────────────────
 
   function fetchAndRenderHistory() {
@@ -117,6 +160,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+  checkRatingPrompt();
   fetchAndRenderHistory();
 
   // ── Render Contest Cards ────────────────────────────────────────────────

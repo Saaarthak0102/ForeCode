@@ -33,6 +33,22 @@
     </header>
     
     <main>
+      <!-- Rate Us Card -->
+      <div id="rating-card" class="contest-card" style="display: none; margin-bottom: 16px; position: relative;">
+        <!-- X button to dismiss -->
+        <button id="btn-close-rating" style="position: absolute; top: 8px; right: 8px; background: none; border: none; color: var(--lc-text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 4px; border-radius: 4px;" title="Remind me later" onmouseover="this.style.backgroundColor='var(--lc-bg-layer-3)'; this.style.color='var(--lc-text-primary)'" onmouseout="this.style.backgroundColor='transparent'; this.style.color='var(--lc-text-secondary)'">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+        
+        <div class="contest-title" style="margin-bottom: 4px;">Enjoying ForeCode?</div>
+        <div class="rating-subtitle" style="margin-bottom: 12px; padding-right: 20px;">Let us know what you think!</div>
+        
+        <div style="display: flex; gap: 8px; margin-top: 4px;">
+          <a href="https://chromewebstore.google.com/detail/forecode-lc-contest-ratin/ghpdhmokgffhhcigdmhlpjboecfhfdfp?authuser=0&hl=en" target="_blank" id="btn-rate-store" class="rating-btn primary" style="flex: 1;">Rate Us</a>
+          <button id="btn-dont-show" class="rating-btn secondary" style="flex: 1;">Don't ask again</button>
+        </div>
+      </div>
+
       <div class="section-header">
         <h2>Recent Contests</h2>
       </div>
