@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ForeCode — Predict your LeetCode rating before it's official</title>
+<link rel="icon" type="image/x-icon" href="./assets/favicon.ico">
+<link rel="icon" type="image/png" sizes="128x128" href="./assets/icon128.png">
+<link rel="apple-touch-icon" href="./assets/icon128.png">
+<link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+
+<div class="bg-fixed"></div>
+<div class="glow glow-1"></div>
+<div class="glow glow-2"></div>
+<div class="glow glow-3"></div>
+
+<!-- NAVBAR -->
+<nav class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <div class="brand">
+      <span class="brand-mark">
+        <img src="icon128.png" width="22" height="22" alt="ForeCode Logo">
+      </span>
+      ForeCode
+    </div>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#popup">Popup</a>
+      <a href="#privacy">Privacy</a>
+      <a href="https://github.com/Saaarthak0102/ForeCode" target="_blank" class="icon-link" aria-label="GitHub">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 015.73 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.08.78 2.17 0 1.57-.01 2.83-.01 3.22 0 .3.2.66.79.55A11.5 11.5 0 0023.5 12c0-6.35-5.15-11.5-11.5-11.5z"/></svg>
+      </a>
+    </div>
+    <div class="nav-cta">
+      <a href="https://chromewebstore.google.com/detail/ghpdhmokgffhhcigdmhlpjboecfhfdfp?utm_source=item-share-cb" class="btn btn-primary">
+        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 48 48" height="16" width="16" style="flex-shrink: 0;">
+          <defs>
+            <linearGradient id="chrome-red-nav" x1="3.2173" y1="15" x2="44.7812" y2="15" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#d93025" />
+              <stop offset="1" stop-color="#ea4335" />
+            </linearGradient>
+            <linearGradient id="chrome-yellow-nav" x1="20.7219" y1="47.6791" x2="41.5039" y2="11.6837" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#fcc934" />
+              <stop offset="1" stop-color="#fbbc04" />
+            </linearGradient>
+            <linearGradient id="chrome-green-nav" x1="26.5981" y1="46.5015" x2="5.8161" y2="10.506" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#1e8e3e" />
+              <stop offset="1" stop-color="#34a853" />
+            </linearGradient>
+          </defs>
+          <circle cx="24" cy="23.9947" r="12" style="fill:#fff" />
+          <path d="M3.2154,36A24,24,0,1,0,12,3.2154,24,24,0,0,0,3.2154,36ZM34.3923,18A12,12,0,1,1,18,13.6077,12,12,0,0,1,34.3923,18Z" style="fill:none" />
+          <path d="M24,12H44.7812a23.9939,23.9939,0,0,0-41.5639.0029L13.6079,30l.0093-.0024A11.9852,11.9852,0,0,1,24,12Z" style="fill:url(#chrome-red-nav)" />
+          <circle cx="24" cy="24" r="9.5" style="fill:#1a73e8" />
+          <path d="M34.3913,30.0029,24.0007,48A23.994,23.994,0,0,0,44.78,12.0031H23.9989l-.0025.0093A11.985,11.985,0,0,1,34.3913,30.0029Z" style="fill:url(#chrome-yellow-nav)" />
+          <path d="M13.6086,30.0031,3.218,12.006A23.994,23.994,0,0,0,24.0025,48L34.3931,30.0029l-.0067-.0068a11.9852,11.9852,0,0,1-20.7778.007Z" style="fill:url(#chrome-green-nav)" />
+        </svg>
+        Add to Chrome
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="wrap hero">
+  <div class="reveal in">
+    <div class="eyebrow"><span class="eyebrow-dot"></span> LeetCode Contest Rating Predictor</div>
+    <h1>Predict your LeetCode rating <span class="accent">before it's official.</span></h1>
+    <p class="sub">ForeCode reads your live contest performance and forecasts your new rating the moment the contest ends — no waiting, no refreshing, no guessing.</p>
+    <div class="hero-actions">
+      <a href="https://chromewebstore.google.com/detail/ghpdhmokgffhhcigdmhlpjboecfhfdfp?utm_source=item-share-cb" class="btn btn-primary btn-lg">
+        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 48 48" height="18" width="18" style="flex-shrink: 0;">
+          <defs>
+            <linearGradient id="chrome-red-hero" x1="3.2173" y1="15" x2="44.7812" y2="15" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#d93025" />
+              <stop offset="1" stop-color="#ea4335" />
+            </linearGradient>
+            <linearGradient id="chrome-yellow-hero" x1="20.7219" y1="47.6791" x2="41.5039" y2="11.6837" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#fcc934" />
+              <stop offset="1" stop-color="#fbbc04" />
+            </linearGradient>
+            <linearGradient id="chrome-green-hero" x1="26.5981" y1="46.5015" x2="5.8161" y2="10.506" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#1e8e3e" />
+              <stop offset="1" stop-color="#34a853" />
+            </linearGradient>
+          </defs>
+          <circle cx="24" cy="23.9947" r="12" style="fill:#fff" />
+          <path d="M3.2154,36A24,24,0,1,0,12,3.2154,24,24,0,0,0,3.2154,36ZM34.3923,18A12,12,0,1,1,18,13.6077,12,12,0,0,1,34.3923,18Z" style="fill:none" />
+          <path d="M24,12H44.7812a23.9939,23.9939,0,0,0-41.5639.0029L13.6079,30l.0093-.0024A11.9852,11.9852,0,0,1,24,12Z" style="fill:url(#chrome-red-hero)" />
+          <circle cx="24" cy="24" r="9.5" style="fill:#1a73e8" />
+          <path d="M34.3913,30.0029,24.0007,48A23.994,23.994,0,0,0,44.78,12.0031H23.9989l-.0025.0093A11.985,11.985,0,0,1,34.3913,30.0029Z" style="fill:url(#chrome-yellow-hero)" />
+          <path d="M13.6086,30.0031,3.218,12.006A23.994,23.994,0,0,0,24.0025,48L34.3931,30.0029l-.0067-.0068a11.9852,11.9852,0,0,1-20.7778.007Z" style="fill:url(#chrome-green-hero)" />
+        </svg>
+        Add to Chrome — It's Free
+      </a>
+      <a href="https://github.com/Saaarthak0102/ForeCode" target="_blank" class="btn btn-ghost btn-lg">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 015.73 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.08.78 2.17 0 1.57-.01 2.83-.01 3.22 0 .3.2.66.79.55A11.5 11.5 0 0023.5 12c0-6.35-5.15-11.5-11.5-11.5z"/></svg>
+        View on GitHub
+      </a>
+    </div>
+    <div class="hero-meta">
+      <span><svg viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" fill="currentColor"/></svg> Instant predictions</span>
+      <span><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l8 4v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-4z" stroke="currentColor" stroke-width="1.6" fill="none"/></svg> No tracking, no storage</span>
+    </div>
+  </div>
+
+  <div class="card dash reveal reveal-delay-2 in">
+    <div class="stat-row">
+      <div>
+        <div class="stat-label">Contest Rating</div>
+        <div class="stat-value">1,824</div>
+      </div>
+      <div>
+        <div class="stat-label">Global Ranking</div>
+        <div class="stat-value small">89,241<span style="color:var(--text-faint); font-weight:500; font-size:13px;">/912,784</span></div>
+      </div>
+      <div>
+        <div class="stat-label">Attended</div>
+        <div class="stat-value">18</div>
+      </div>
+      <div class="predicted-badge">
+        <div class="stat-label">Predicted</div>
+        <div class="stat-value">1,872</div>
+      </div>
+    </div>
+
+    <div class="chart-box">
+      <div class="chart-wrap">
+        <svg viewBox="0 0 560 140" width="100%" height="140" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#ff8c1a"/>
+              <stop offset="100%" stop-color="#ffb020"/>
+            </linearGradient>
+            <linearGradient id="fillGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ff8c1a" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#ff8c1a" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M0,95 L30,88 L60,92 L90,70 L120,55 L150,60 L180,50 L210,58 L240,45 L270,48 L300,40 L330,52 L360,58 L390,45 L420,50 L450,38 L480,42 L510,28 L540,20 L560,18 L560,140 L0,140 Z" fill="url(#fillGrad)" stroke="none"/>
+          <path class="chart-path" d="M0,95 L30,88 L60,92 L90,70 L120,55 L150,60 L180,50 L210,58 L240,45 L270,48 L300,40 L330,52 L360,58 L390,45 L420,50 L450,38 L480,42 L510,28 L540,20 L560,18" fill="none" stroke="url(#lineGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle class="chart-dot" cx="560" cy="18" r="5" fill="#fff"/>
+        </svg>
+      </div>
+      <div class="chart-dates">
+        <span>Jan 2026</span>
+        <span>Jul 2026</span>
+      </div>
+    </div>
+
+    <div class="top-box">
+      <div class="stat-label">Top Percentile</div>
+      <div class="stat-value">18.3%</div>
+      <div class="hist" id="hist"></div>
+    </div>
+  </div>
+</header>
+
+<!-- POPUP SECTION -->
+<section class="wrap split" id="popup">
+  <div class="card popup-card reveal">
+    <div class="popup-head">
+      <div class="popup-brand">
+        <span class="mk">
+          <img src="icon128.png" width="16" height="16" alt="ForeCode Logo">
+        </span>
+        <div>
+          <div class="t">ForeCode</div>
+          <div class="s">LC Contest Rating Predictor</div>
+        </div>
+      </div>
+      <div class="popup-icons">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-4.35-9.5-8.5C.5 8.5 3 5 6.5 5c2 0 3.5 1.2 4.5 2.5C12 6.2 13.5 5 15.5 5 19 5 21.5 8.5 20.5 12.5 18 16.65 12 21 12 21z"/></svg>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 015.73 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.08.78 2.17 0 1.57-.01 2.83-.01 3.22 0 .3.2.66.79.55A11.5 11.5 0 0023.5 12c0-6.35-5.15-11.5-11.5-11.5z"/></svg>
+      </div>
+    </div>
+    <div class="popup-section-label">Recent Contests</div>
+
+    <div class="contest-row" style="animation-delay:.05s">
+      <div class="contest-row-top">
+        <div class="contest-name">Weekly Contest 514 <span class="pending-pill">Pending</span></div>
+        <div class="delta" style="color:var(--text-faint)">0 -</div>
+      </div>
+      <div class="contest-row-bottom">
+        <div class="col left">
+          <span class="lbl">Actual</span>
+          <span class="val" style="color:var(--text-faint)">—</span>
+        </div>
+        <div class="col right">
+          <span class="lbl">Predicted</span>
+          <span class="val" style="color:var(--orange-2)">1872</span>
+        </div>
+      </div>
+    </div>
+    <div class="contest-row" style="animation-delay:.15s">
+      <div class="contest-row-top">
+        <div class="contest-name">Weekly Contest 513</div>
+        <div class="delta up">+37 ↑</div>
+      </div>
+      <div class="contest-row-bottom">
+        <div class="col left">
+          <span class="lbl">Actual</span>
+          <span class="val">1784</span>
+        </div>
+        <div class="col right">
+          <span class="lbl">Predicted</span>
+          <span class="val" style="color:var(--text-faint)">—</span>
+        </div>
+      </div>
+    </div>
+    <div class="contest-row" style="animation-delay:.25s">
+      <div class="contest-row-top">
+        <div class="contest-name">Biweekly Contest 188</div>
+        <div class="delta down">−15 ↓</div>
+      </div>
+      <div class="contest-row-bottom">
+        <div class="col left">
+          <span class="lbl">Actual</span>
+          <span class="val">1747</span>
+        </div>
+        <div class="col right">
+          <span class="lbl">Predicted</span>
+          <span class="val" style="color:var(--text-faint)">—</span>
+        </div>
+      </div>
+    </div>
+    <div class="contest-row" style="animation-delay:.35s">
+      <div class="contest-row-top">
+        <div class="contest-name">Weekly Contest 512</div>
+        <div class="delta up">+28 ↑</div>
+      </div>
+      <div class="contest-row-bottom">
+        <div class="col left">
+          <span class="lbl">Actual</span>
+          <span class="val">1762</span>
+        </div>
+        <div class="col right">
+          <span class="lbl">Predicted</span>
+          <span class="val" style="color:var(--text-faint)">—</span>
+        </div>
+      </div>
+    </div>
+    <div class="contest-row" style="animation-delay:.45s">
+      <div class="contest-row-top">
+        <div class="contest-name">Weekly Contest 511</div>
+        <div class="delta down">−9 ↓</div>
+      </div>
+      <div class="contest-row-bottom">
+        <div class="col left">
+          <span class="lbl">Actual</span>
+          <span class="val">1725</span>
+        </div>
+        <div class="col right">
+          <span class="lbl">Predicted</span>
+          <span class="val" style="color:var(--text-faint)">—</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reveal reveal-delay-2">
+    <div class="section-tag">One Popup, Full Picture</div>
+    <h2>All your contest insights <span class="accent">in one popup.</span></h2>
+    <p class="sub">Track pending contests, predicted ratings, and rating changes instantly — right where you already check your LeetCode profile.</p>
+    <div class="feat-list">
+      <div class="feat-item">
+        <div class="feat-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        </div>
+        <div>
+          <h4>Pending Detection</h4>
+          <p>Know as soon as a contest ends.</p>
+        </div>
+      </div>
+      <div class="feat-item">
+        <div class="feat-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
+        </div>
+        <div>
+          <h4>Predicted Rating Delta</h4>
+          <p>See expected changes instantly.</p>
+        </div>
+      </div>
+      <div class="feat-item">
+        <div class="feat-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        </div>
+        <div>
+          <h4>Contest History</h4>
+          <p>Past contests with real & predicted data.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES GRID -->
+<section class="wrap features" id="features">
+  <div class="section-head reveal">
+    <div class="section-tag" style="text-align:center;">Why ForeCode</div>
+    <h2>Built for competitive programmers</h2>
+    <p>Every feature exists to answer one question the moment a contest ends: where does my rating land?</p>
+  </div>
+  <div class="grid-6">
+    <div class="card f-card reveal reveal-delay-1">
+      <div class="f-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></div>
+      <h3>Instant Prediction</h3>
+      <p>Know your rating change as soon as the contest ends — no waiting for LeetCode's official update.</p>
+    </div>
+    <div class="card f-card reveal reveal-delay-2">
+      <div class="f-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div>
+      <h3>Profile Integration</h3>
+      <p>Predictions are seamlessly injected right into your existing LeetCode profile page.</p>
+    </div>
+    <div class="card f-card reveal reveal-delay-3">
+      <div class="f-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <h3>Privacy First</h3>
+      <p>No tracking. No storage. Just predictions, computed and shown, then forgotten.</p>
+    </div>
+    <div class="card f-card reveal reveal-delay-4">
+      <div class="f-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+      <h3>Pending Detection</h3>
+      <p>ForeCode watches for contest completion and flags pending results automatically.</p>
+    </div>
+    <div class="card f-card reveal reveal-delay-5">
+      <div class="f-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
+      <h3>Predicted Rating Delta</h3>
+      <p>See the exact expected change in your rating the instant results are calculated.</p>
+    </div>
+    <div class="card f-card reveal reveal-delay-6">
+      <div class="f-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+      <h3>Contest History</h3>
+      <p>Browse every past contest side-by-side with real vs. predicted outcomes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVACY SECTION -->
+<section class="wrap privacy" id="privacy">
+  <div class="privacy-shell reveal">
+    <div class="privacy-inner">
+      <div class="shield-wrap">
+        <div class="shield">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+      </div>
+      <div>
+        <div class="section-tag">Privacy</div>
+        <h2 style="font-family:var(--font-display); font-size:32px; font-weight:700; letter-spacing:-0.02em; margin-bottom:14px;">Your data never leaves your browser.</h2>
+        <p style="color:var(--text-dim); font-size:15.5px; line-height:1.6; margin-bottom:18px; max-width:480px;">ForeCode is built on a simple principle: predictions shouldn't cost you your privacy. No accounts, no analytics, no third-party servers holding on to your contest history.</p>
+        <a href="javascript:void(0)" id="open-privacy-policy" class="privacy-link">
+          Read Full Privacy Policy
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition: transform 0.2s ease;"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <div class="privacy-list">
+          <div class="privacy-row">
+            <div class="privacy-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></div>
+            <div><h4>No tracking, ever</h4><p>ForeCode doesn't run analytics, cookies, or fingerprinting scripts of any kind.</p></div>
+          </div>
+          <div class="privacy-row">
+            <div class="privacy-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></div>
+            <div><h4>Nothing is stored</h4><p>Predictions are computed on the fly and never written to a database.</p></div>
+          </div>
+          <div class="privacy-row">
+            <div class="privacy-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></div>
+            <div><h4>No account required</h4><p>Install the extension and it works — no sign-up, no email, no password.</p></div>
+          </div>
+          <div class="privacy-row">
+            <div class="privacy-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></div>
+            <div><h4>Open source</h4><p>Every line of code is public on GitHub — verify exactly what runs on your machine.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="wrap cta" id="cta">
+  <div class="cta-box reveal">
+    <h2>Ready to know before it's official?</h2>
+    <p>Free, private, and installed in under 10 seconds.</p>
+    <div class="cta-actions">
+      <a href="https://chromewebstore.google.com/detail/ghpdhmokgffhhcigdmhlpjboecfhfdfp?utm_source=item-share-cb" class="btn btn-primary btn-lg">
+        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 48 48" height="18" width="18" style="flex-shrink: 0;">
+          <defs>
+            <linearGradient id="chrome-red-cta" x1="3.2173" y1="15" x2="44.7812" y2="15" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#d93025" />
+              <stop offset="1" stop-color="#ea4335" />
+            </linearGradient>
+            <linearGradient id="chrome-yellow-cta" x1="20.7219" y1="47.6791" x2="41.5039" y2="11.6837" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#fcc934" />
+              <stop offset="1" stop-color="#fbbc04" />
+            </linearGradient>
+            <linearGradient id="chrome-green-cta" x1="26.5981" y1="46.5015" x2="5.8161" y2="10.506" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#1e8e3e" />
+              <stop offset="1" stop-color="#34a853" />
+            </linearGradient>
+          </defs>
+          <circle cx="24" cy="23.9947" r="12" style="fill:#fff" />
+          <path d="M3.2154,36A24,24,0,1,0,12,3.2154,24,24,0,0,0,3.2154,36ZM34.3923,18A12,12,0,1,1,18,13.6077,12,12,0,0,1,34.3923,18Z" style="fill:none" />
+          <path d="M24,12H44.7812a23.9939,23.9939,0,0,0-41.5639.0029L13.6079,30l.0093-.0024A11.9852,11.9852,0,0,1,24,12Z" style="fill:url(#chrome-red-cta)" />
+          <circle cx="24" cy="24" r="9.5" style="fill:#1a73e8" />
+          <path d="M34.3913,30.0029,24.0007,48A23.994,23.994,0,0,0,44.78,12.0031H23.9989l-.0025.0093A11.985,11.985,0,0,1,34.3913,30.0029Z" style="fill:url(#chrome-yellow-cta)" />
+          <path d="M13.6086,30.0031,3.218,12.006A23.994,23.994,0,0,0,24.0025,48L34.3931,30.0029l-.0067-.0068a11.9852,11.9852,0,0,1-20.7778.007Z" style="fill:url(#chrome-green-cta)" />
+        </svg>
+        Add to Chrome — It's Free
+      </a>
+      <a href="https://github.com/Saaarthak0102/ForeCode" target="_blank" class="btn btn-ghost btn-lg">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 015.73 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.08.78 2.17 0 1.57-.01 2.83-.01 3.22 0 .3.2.66.79.55A11.5 11.5 0 0023.5 12c0-6.35-5.15-11.5-11.5-11.5z"/></svg>
+        Star on GitHub
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>© 2026 ForeCode. Not affiliated with LeetCode.</div>
+    <div class="footer-links">
+      <a href="javascript:void(0)" id="footer-privacy-link">Privacy Policy</a>
+      <a href="https://github.com/Saaarthak0102/ForeCode" target="_blank">GitHub</a>
+      <a href="#features">Features</a>
+    </div>
+  </div>
+</footer>
+
+<!-- PRIVACY POLICY MODAL -->
+<div class="modal-overlay" id="privacy-modal" aria-hidden="true" role="dialog" aria-labelledby="modal-title">
+  <div class="modal-card">
+    <button class="modal-close" id="close-privacy-modal" aria-label="Close Privacy Policy">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <div class="modal-header">
+      <div class="modal-title-wrap">
+        <img src="icon128.png" width="36" height="36" alt="ForeCode Logo" class="modal-logo">
+        <div>
+          <h2 id="modal-title" class="modal-title">Privacy Policy for ForeCode</h2>
+          <p class="modal-subtitle">Last Updated: July 2026</p>
+        </div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <p class="intro">ForeCode respects your privacy.</p>
+      
+      <div class="policy-section">
+        <h3>Information We Collect</h3>
+        <p>ForeCode does not collect personal information, passwords, email addresses, or payment information.</p>
+        <p>The extension only accesses publicly available LeetCode contest information associated with the currently signed-in user in order to generate contest rating predictions.</p>
+      </div>
+
+      <div class="policy-section">
+        <h3>Local Storage</h3>
+        <p>ForeCode stores the following locally using Chrome Storage:</p>
+        <ul>
+          <li>Cached contest history</li>
+          <li>Predicted ratings</li>
+          <li>Extension preferences</li>
+          <li>Synchronization timestamps</li>
+        </ul>
+        <p>This information remains on your device.</p>
+      </div>
+
+      <div class="policy-section">
+        <h3>Backend Communication</h3>
+        <p>ForeCode securely communicates with its prediction backend over HTTPS.</p>
+        <p>The backend:</p>
+        <ul>
+          <li>receives only the information necessary to generate contest predictions</li>
+          <li>does not permanently store requests</li>
+          <li>does not maintain user accounts</li>
+          <li>does not maintain user databases</li>
+          <li>does not use analytics</li>
+          <li>does not use advertising</li>
+          <li>does not sell user information</li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h3>Cookies</h3>
+        <p>ForeCode does not use cookies.</p>
+      </div>
+
+      <div class="policy-section">
+        <h3>Analytics</h3>
+        <p>ForeCode does not use analytics services.</p>
+      </div>
+
+      <div class="policy-section">
+        <h3>Advertising</h3>
+        <p>ForeCode contains no advertisements.</p>
+      </div>
+
+      <div class="policy-section">
+        <h3>Third Parties</h3>
+        <p>ForeCode only communicates with:</p>
+        <ul>
+          <li>leetcode.com</li>
+          <li>the official ForeCode prediction backend</li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h3>Changes</h3>
+        <p>This Privacy Policy may be updated when required by future releases.</p>
+      </div>
+
+      <div class="policy-section contact-section">
+        <h3>Contact</h3>
+        <p>If you have any questions, feel free to contact us at <a href="mailto:saaarthak.codes@gmail.com" class="email-link">saaarthak.codes@gmail.com</a>.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="./js/main.js"></script>
+</body>
+</html>

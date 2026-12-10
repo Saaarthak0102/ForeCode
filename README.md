@@ -1,207 +1,104 @@
-<p align="center">
-  <img src="icons/icon128.png" width="120" alt="ForeCode Logo">
-</p>
+# ForeCode — LeetCode Contest Rating Predictor
 
-# <div align="center">ForeCode</div>
+[![WoC 2027](https://img.shields.io/badge/WoC-2027-orange.svg)](https://github.com/Saaarthak0102/ForeCode)
+[![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-Install-blue?logo=googlechrome)](https://chromewebstore.google.com/detail/forecode-lc-contest-ratin/pabjkgkfgmeppgphjklbkmkpkijcbkdc)
+[![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688?logo=fastapi)](https://fastapi.tiangolo.com/)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
 
-<p align="center">
-  Predict LeetCode Contest Ratings Before They're Official
-</p>
+**ForeCode** is a Chrome extension + FastAPI backend that predicts your LeetCode contest rating before official results are published, and injects predicted/recent contest history directly into LeetCode's UI.
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Chrome_Extension-4285F4?style=for-the-badge&logo=google-chrome&logoColor=white" alt="Chrome Extension" />
-  <img src="https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi" alt="FastAPI" />
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
-  <img src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel" />
-  <img src="https://img.shields.io/badge/Version-1.0.0-green?style=for-the-badge" alt="Version" />
-</p>
+> **Selected for Winter of Code (WoC) 2027!** Check out the [Contributing Guide](./CONTRIBUTING.md) and open `woc-2027` issues to get started.
 
 ---
 
-## What is ForeCode?
+## Features
 
-**ForeCode** is a lightweight, modern Chrome Extension and backend service designed for competitive programmers on LeetCode. 
-
-After completing a LeetCode contest, waiting for official rating updates can take days. ForeCode solves this by seamlessly integrating highly accurate rating predictions directly into the LeetCode UI—showing you your predicted rating delta immediately after the contest concludes.
-
-### Who is it for?
-Competitive programmers, interview candidates, and coding enthusiasts who actively participate in LeetCode Weekly and Biweekly contests and want instant feedback on their performance.
+- **Pre-official Rating Predictions**: View predicted rating changes and new ratings right after a contest ends.
+- **Profile & Contest Integration**: Injects prediction cards and recent contest history into LeetCode profile (`/u/*`) and contest (`/contest/*`) pages.
+- **Stateless Backend**: Lightweight FastAPI service with 2 stateless endpoints (`/api/v1/user/{username}/history` and `/api/v1/user/{username}/predict`).
+- **Local-First State**: Extension state and cached predictions are stored locally in `chrome.storage.local`.
 
 ---
 
-## ✨ Features
-
-- **✅ Predict Pending Contest Ratings:** Get rating delta predictions before LeetCode officially updates them.
-- **✅ Profile Integration:** Injects your predicted rating directly into your LeetCode profile page.
-- **✅ Contest History:** View a rendered history of your past contests and rating changes inside the extension popup.
-- **✅ High-Performance Backend:** Powered by a stateless FastAPI proxy for blazing-fast responses and minimal latency.
-- **✅ Privacy-First:** No passwords stored, no tracking, and minimal Chrome permissions required.
-
-
-## ⚙️ How It Works
-
-ForeCode operates through a seamless pipeline connecting the Chrome Extension to our FastAPI backend and prediction providers.
-
-```mermaid
-graph TD
-    A[User opens LeetCode] --> B[Extension Background Service]
-    B -->|Detects Username| C[Calls FastAPI Backend]
-    C -->|Queries LeetCode GraphQL| D[Check Official History]
-    D -->|If Pending Contest| E[Query Entranthub API]
-    E -->|Returns Prediction| C
-    C -->|Merges History & Prediction| B
-    B -->|Caches in Chrome Storage| F[Content Scripts]
-    F -->|Injects UI Elements| G[LeetCode Profile & Leaderboard]
-```
-
----
-
-## 💻 Tech Stack
-
-| Component | Technology | Description |
-| :--- | :--- | :--- |
-| **Frontend** | Vanilla JS, HTML, CSS | Chrome Extension (Manifest V3) |
-| **Backend** | Python, FastAPI | Stateless API Proxy |
-| **Server/Runner** | Uvicorn / Vercel Serverless | ASGI Web Server / Serverless Functions |
-| **HTTP Client** | HTTPX | Async HTTP requests to external APIs |
-| **Bundler** | esbuild, Node.js | Compiles and packages the extension |
-| **Deployment** | Vercel | Hosts the backend service |
-| **Data Sources**| LeetCode GraphQL, Entranthub | User stats and contest predictions |
-
----
-
-## 📂 Project Structure
+## Architecture
 
 ```text
-LC-Rating-Predictor/
-├── backend/                  # FastAPI Proxy Service
-│   ├── api/                  # API Route Handlers
-│   ├── clients/              # External API Clients (LeetCode, Entranthub)
-│   ├── schemas/              # Pydantic Data Models
-│   ├── services/             # Business Logic (History, Predictions)
-│   ├── utils/                # Helper Functions (Async HTTP)
-│   ├── config.py             # Backend Configuration
-│   ├── main.py               # FastAPI App Entry Point
-│   ├── requirements.txt      # Python Dependencies
-│   └── vercel.json           # Vercel Deployment Config
-│
-├── src/                      # Chrome Extension Source
-│   ├── popup/                # Extension Popup UI (HTML/JS/CSS)
-│   ├── scripts/              # Extension Logic
-│   │   ├── background.js     # Service Worker (State & API calls)
-│   │   ├── content.js        # Leaderboard UI Injector
-│   │   ├── profileInjector.js# Profile UI Injector
-│   │   └── lib/              # Shared JS Utilities
-│
-├── icons/                    # Extension Icons
-├── manifest.json             # Chrome Extension Manifest V3
-├── package.json              # Build Scripts & Dependencies
-└── build.cjs                 # Custom Build Script (esbuild + archiver)
++-------------------+       HTTPS / JSON       +-------------------+       HTTPS / JSON       +-------------------+
+|  Chrome Extension | <----------------------> |  FastAPI Backend  | <----------------------> |  EntrantHub API   |
+|   (/extension)    |   /api/v1/user/*/predict |    (/backend)     |                          |  & LeetCode API   |
+| chrome.storage    |   /api/v1/user/*/history |   (Stateless)     |                          +-------------------+
++-------------------+                          +-------------------+
 ```
 
 ---
 
-## 🚀 Installation & Setup
+## Folder Structure
 
-### 1. Clone the Repository
-```bash
-git clone https://github.com/Saaarthak0102/LC-Rating-Predictor.git
-cd LC-Rating-Predictor
+```text
+ForeCode/
+├── extension/          # Chrome Extension (Manifest V3, esbuild)
+│   ├── icons/
+│   ├── src/
+│   │   ├── popup/      # Extension popup UI
+│   │   └── scripts/    # Background service worker & content scripts
+│   ├── build.cjs
+│   ├── manifest.json
+│   └── package.json
+├── backend/            # FastAPI backend (2 stateless endpoints)
+│   ├── api/            # Route handlers
+│   ├── clients/        # EntrantHub & LeetCode API clients
+│   ├── schemas/        # Pydantic models
+│   ├── services/       # Business logic
+│   ├── utils/          # HTTP utilities
+│   ├── .env.example
+│   ├── main.py
+│   └── requirements.txt
+├── web/                # Landing page
+│   ├── assets/
+│   ├── css/
+│   ├── js/
+│   ├── google8e1494c03032f40f.html
+│   └── index.html
+├── .github/            # Issue & PR templates
+├── CODE_OF_CONDUCT.md
+├── CONTRIBUTING.md
+├── SECURITY.md
+└── README.md
 ```
 
-### 2. Backend Setup
-The backend requires Python 3.8+.
+---
+
+## Quick Start
+
+### 1. Backend
 ```bash
 cd backend
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+python -m venv .venv
+.venv\Scripts\activate   # Windows (or: source .venv/bin/activate on macOS/Linux)
 pip install -r requirements.txt
-uvicorn main:app --reload
+cp .env.example .env
+uvicorn main:app --reload --port 8000
 ```
-*The API will be available at `http://localhost:8000`.*
 
-### 3. Extension Setup
+### 2. Chrome Extension
 ```bash
-# Return to project root
-cd ..
+cd extension
 npm install
 npm run build
 ```
-This generates a production-ready `.zip` and populates the `dist/` directory.
+Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and select `ForeCode/extension/dist`.
 
-**To load into Chrome:**
-1. Open Chrome and navigate to `chrome://extensions/`
-2. Enable **Developer mode** (top right corner).
-3. Click **Load unpacked** and select the `dist/` folder.
-
----
-
-## 🛠️ Configuration
-
-### Environment Variables (Backend)
-- `ALLOWED_ORIGINS`: Comma-separated list of allowed CORS origins. (Default: `http://localhost:3000,chrome-extension://*,http://127.0.0.1:8000`)
-
-### Extension Configuration
-If you deploy the backend to production (e.g., Vercel), update the `API_URL` constant in `src/scripts/background.js` before building the extension:
-```javascript
-const API_URL = "https://your-production-url.vercel.app/api/v1";
+### 3. Landing Page
+```bash
+cd web
+python -m http.server 3000
 ```
 
 ---
 
-## 📡 API Documentation
+## Contributing
 
-### `GET /health`
-Health check endpoint to verify the backend is running.
-- **Response:** `{"status": "ok"}`
-
-### `POST /api/v1/user/{username}/history`
-Fetches a user's recent contest history, merging in any pending predictions.
-- **Body:**
-  ```json
-  {
-    "latest_attended_contest": {
-      "titleSlug": "weekly-contest-400",
-      "title": "Weekly Contest 400",
-      "ranking": 150,
-      "solved": 4
-    }
-  }
-  ```
-- **Response:** Array of contest history objects including `actual_rating`, `actual_delta`, and `status` (`confirmed`, `pending`, `prediction_pending`).
-
-### `POST /api/v1/user/{username}/predict`
-Fetches the raw prediction data for a specific contest.
-- **Body:**
-  ```json
-  {
-    "contest_slug": "weekly-contest-400",
-    "contest_title": "Weekly Contest 400"
-  }
-  ```
-- **Response (200 OK):** Prediction data including `predicted_rating` and `predicted_delta`.
-- **Response (202 Accepted):** Returned if the prediction is not yet available from the provider.
-
----
-
-## 🔒 Security & Privacy
-
-ForeCode is built with privacy in mind:
-- **No Passwords Stored:** All communication with LeetCode uses your active browser session securely.
-- **Minimal Permissions:** Only requests access to `leetcode.com`, `leetcode.cn`, and the backend API.
-- **No Tracking:** We do not collect analytics, telemetry, or behavioral data.
-- **Stateless Backend:** The FastAPI server acts purely as a proxy and does not store your contest data in any database.
-
----
-
-## 🤝 Contributing
-
-We welcome contributions! Please follow these steps:
-1. Fork the repository.
-2. Create a new branch: `git checkout -b feature/your-feature-name`
-3. Make your changes and commit: `git commit -m 'Add some feature'`
-4. Push to the branch: `git push origin feature/your-feature-name`
-5. Submit a pull request.
-
----
+We love contributions! Please read [CONTRIBUTING.md](./CONTRIBUTING.md) before opening a PR.
+- Comment on an issue to get assigned before starting work.
+- Follow branch naming (`feat/`, `fix/`, `docs/`) and conventional commits.
+- Merged changes are batched and published to the Chrome Web Store every 1–2 weeks by maintainers.
