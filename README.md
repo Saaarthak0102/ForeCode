@@ -59,7 +59,7 @@ ForeCode/
 │   ├── js/
 │   ├── google8e1494c03032f40f.html
 │   └── index.html
-├── .github/            # Issue & PR templates
+├── .github/            # Issue forms, PR template & labeler workflows
 ├── CODE_OF_CONDUCT.md
 ├── CONTRIBUTING.md
 ├── SECURITY.md
@@ -100,5 +100,6 @@ python -m http.server 3000
 
 We love contributions! Please read [CONTRIBUTING.md](./CONTRIBUTING.md) before opening a PR.
 - Comment on an issue to get assigned before starting work.
+- Issues use YAML forms and are automatically labeled by area and `woc-2027`; PRs are auto-labeled by changed paths.
 - Follow branch naming (`feat/`, `fix/`, `docs/`) and conventional commits.
 - Merged changes are batched and published to the Chrome Web Store every 1–2 weeks by maintainers.
