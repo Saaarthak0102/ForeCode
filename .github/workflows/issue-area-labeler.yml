@@ -1,0 +1,97 @@
+name: Issue Area & WoC Labeler
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  issues: write
+
+jobs:
+  label-issue:
+    if: ${{ !github.event.issue.pull_request }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sync area labels and ensure woc-2027
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const body = issue.body || "";
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const issueNumber = issue.number;
+
+            const AREA_LABELS = ["extension", "backend", "web"];
+            const existingLabels = new Set((issue.labels || []).map((l) => l.name));
+
+            // Parse "### Area" section up to the next "###" header
+            const areaMatch = body.match(/###\s+Area\s*\r?\n([\s\S]*?)(?=\r?\n###\s+|$)/i);
+            const selectedAreas = new Set();
+
+            if (areaMatch && areaMatch[1]) {
+              const rawTokens = areaMatch[1]
+                .split(/[\n,]/)
+                .map((s) => s.trim().toLowerCase())
+                .filter((s) => s && s !== "other" && s !== "_no response_");
+
+              for (const token of rawTokens) {
+                if (AREA_LABELS.includes(token)) {
+                  selectedAreas.add(token);
+                }
+              }
+            }
+
+            const labelsToAdd = [];
+            for (const area of selectedAreas) {
+              if (!existingLabels.has(area)) {
+                labelsToAdd.push(area);
+              }
+            }
+
+            // WoC 2027 safety net on opened
+            if (context.payload.action === "opened") {
+              const isOwnerInternal =
+                issue.user &&
+                issue.user.login === owner &&
+                (issue.title || "").startsWith("[Internal]");
+
+              if (!isOwnerInternal && !existingLabels.has("woc-2027")) {
+                labelsToAdd.push("woc-2027");
+              }
+            }
+
+            if (labelsToAdd.length > 0) {
+              try {
+                await github.rest.issues.addLabels({
+                  owner,
+                  repo,
+                  issue_number: issueNumber,
+                  labels: labelsToAdd,
+                });
+              } catch (err) {
+                core.warning(`Failed to add labels [${labelsToAdd.join(", ")}]: ${err.message}`);
+              }
+            }
+
+            // On edit, remove area labels that are no longer selected
+            if (context.payload.action === "edited") {
+              for (const area of AREA_LABELS) {
+                if (existingLabels.has(area) && !selectedAreas.has(area)) {
+                  try {
+                    await github.rest.issues.removeLabel({
+                      owner,
+                      repo,
+                      issue_number: issueNumber,
+                      name: area,
+                    });
+                  } catch (err) {
+                    if (err.status === 404) {
+                      core.info(`Label "${area}" already absent on #${issueNumber}.`);
+                    } else {
+                      core.warning(`Failed to remove label "${area}": ${err.message}`);
+                    }
+                  }
+                }
+              }
+            }

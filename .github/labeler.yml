@@ -1,0 +1,25 @@
+extension:
+  - changed-files:
+      - any-glob-to-any-file:
+          - extension/**
+
+backend:
+  - changed-files:
+      - any-glob-to-any-file:
+          - backend/**
+
+web:
+  - changed-files:
+      - any-glob-to-any-file:
+          - web/**
+
+documentation:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "**/*.md"
+          - docs/**
+
+ci:
+  - changed-files:
+      - any-glob-to-any-file:
+          - .github/**

@@ -1,0 +1,64 @@
+name: "🚀 Feature Request"
+description: Suggest a new feature for ForeCode
+title: "[Feature]: "
+labels: [feature, woc-2027, needs-triage]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Which part(s) of ForeCode would this feature belong to?
+      multiple: true
+      options:
+        - extension
+        - backend
+        - web
+        - other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem It Solves
+      description: What problem or use case does this feature address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposed-solution
+    attributes:
+      label: Proposed Solution
+      description: Describe the new feature and how users would interact with it.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+      description: Any alternative solutions or workarounds you considered.
+    validations:
+      required: false
+  - type: textarea
+    id: mockups
+    attributes:
+      label: Mockups
+      description: Optional screenshots, wireframes, or UI sketches.
+    validations:
+      required: false
+  - type: dropdown
+    id: work-on-this
+    attributes:
+      label: Want to work on this?
+      options:
+        - "Yes"
+        - "No"
+    validations:
+      required: false
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I have searched existing issues to avoid duplicates.
+          required: true
+        - label: I have read CONTRIBUTING.md.
+          required: true

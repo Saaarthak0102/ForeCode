@@ -1,0 +1,57 @@
+name: "✨ Enhancement"
+description: Suggest an improvement to an existing feature
+title: "[Enhancement]: "
+labels: [enhancement, woc-2027, needs-triage]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Which part(s) of ForeCode does this enhancement target?
+      multiple: true
+      options:
+        - extension
+        - backend
+        - web
+        - other
+    validations:
+      required: true
+  - type: textarea
+    id: current-behavior
+    attributes:
+      label: Current Behavior
+      description: Describe how it currently works.
+    validations:
+      required: true
+  - type: textarea
+    id: proposed-improvement
+    attributes:
+      label: Proposed Improvement
+      description: Describe what should be improved and why.
+    validations:
+      required: true
+  - type: textarea
+    id: files-affected
+    attributes:
+      label: Files Likely Affected
+      description: Optional list of files or modules that may need changes.
+    validations:
+      required: false
+  - type: dropdown
+    id: work-on-this
+    attributes:
+      label: Want to work on this?
+      options:
+        - "Yes"
+        - "No"
+    validations:
+      required: false
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I have searched existing issues to avoid duplicates.
+          required: true
+        - label: I have read CONTRIBUTING.md.
+          required: true

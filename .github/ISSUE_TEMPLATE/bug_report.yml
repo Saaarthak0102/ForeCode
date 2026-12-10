@@ -1,0 +1,94 @@
+name: "🐛 Bug Report"
+description: Report a bug in ForeCode
+title: "[Bug]: "
+labels: [bug, woc-2027, needs-triage]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Which part(s) of ForeCode are affected?
+      multiple: true
+      options:
+        - extension
+        - backend
+        - web
+        - other
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: A clear and concise description of what the bug is.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: Steps to reproduce the behavior.
+      placeholder: |
+        1. Go to '...'
+        2. Click on '...'
+        3. See error
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual Behavior
+      description: What actually happened.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Screenshots / Logs
+      description: Optional screenshots or console/server logs.
+      render: shell
+    validations:
+      required: false
+  - type: input
+    id: browser
+    attributes:
+      label: Browser & Version
+      description: Required if Area includes extension (e.g. Chrome 131.0).
+      placeholder: "e.g., Chrome 131.0"
+    validations:
+      required: false
+  - type: input
+    id: extension-version
+    attributes:
+      label: Extension Version
+      description: Version shown in chrome://extensions (if applicable).
+      placeholder: "e.g., 1.0.3"
+    validations:
+      required: false
+  - type: dropdown
+    id: os
+    attributes:
+      label: OS
+      options:
+        - Windows
+        - macOS
+        - Linux
+        - Other
+    validations:
+      required: false
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I have searched existing issues to avoid duplicates.
+          required: true
+        - label: I have read CONTRIBUTING.md.
+          required: true

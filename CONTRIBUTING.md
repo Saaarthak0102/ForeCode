@@ -79,6 +79,27 @@ Open `http://localhost:3000` in your browser.
 5. **Screenshots required for UI changes**: Include before/after screenshots or screen recordings for any `/extension` popup/content UI or `/web` changes.
 6. Ensure your code follows the existing style (clean, modular ES modules in `/extension`, typed FastAPI/Pydantic in `/backend`, semantic HTML/CSS/JS in `/web`).
 
+## Labels
+
+ForeCode uses automated and manual labels to organize issues and pull requests:
+
+| Label | Meaning | Applied |
+| :--- | :--- | :--- |
+| `woc-2027` | Part of Winter of Code 2027 | Auto (issue forms & safety net) |
+| `good first issue` | Beginner-friendly starter task | Manual (maintainers only) |
+| `bug` | Something isn't working | Auto (Bug Report form) |
+| `enhancement` | Improvement to an existing feature | Auto (Enhancement form) |
+| `feature` | New capability or feature | Auto (Feature Request form) |
+| `documentation` | Documentation updates or fixes | Auto (Docs form / PRs touching `*.md` or `docs/**`) |
+| `extension` | Chrome extension (`/extension`) | Auto (Area field / PR paths) |
+| `backend` | FastAPI backend (`/backend`) | Auto (Area field / PR paths) |
+| `web` | Landing page (`/web`) | Auto (Area field / PR paths) |
+| `needs-triage` | Awaiting maintainer review/assignment | Auto (added on open, removed on assign) |
+| `ci` | GitHub Actions, templates, or workflows | Auto (PRs touching `.github/**`) |
+
+- `good first issue` is applied **manually by maintainers**.
+- **Pull requests** are labeled automatically based on changed file paths (`.github/labeler.yml`).
+
 ## Release Note
 
 Merged changes are batched and published to the **Chrome Web Store** every **1–2 weeks** after maintainer testing. **Contributors must never upload builds** to the Chrome Web Store or attach `.zip`/`.crx` release packages to PRs.
