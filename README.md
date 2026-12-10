@@ -7,7 +7,7 @@
 
 **ForeCode** is a Chrome extension + FastAPI backend that predicts your LeetCode contest rating before official results are published, and injects predicted/recent contest history directly into LeetCode's UI.
 
-> **Selected for Winter of Code (WoC) 2027!** Check out the [Contributing Guide](./CONTRIBUTING.md) and open `woc-2027` issues to get started.
+> **Selected for Winter of Code (ECWoC) 2027!** Check out the [Contributing Guide](./CONTRIBUTING.md) and open `woc-2027` issues to get started.
 
 ---
 
