@@ -1,7 +1,7 @@
 # ForeCode — LeetCode Contest Rating Predictor
 
 [![WoC 2027](https://img.shields.io/badge/WoC-2027-orange.svg)](https://github.com/Saaarthak0102/ForeCode)
-[![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-Install-blue?logo=googlechrome)](https://chromewebstore.google.com/detail/forecode-lc-contest-ratin/pabjkgkfgmeppgphjklbkmkpkijcbkdc)
+[![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-Install-blue?logo=googlechrome)](https://chromewebstore.google.com/detail/forecode-lc-contest-ratin/ghpdhmokgffhhcigdmhlpjboecfhfdfp)
 [![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688?logo=fastapi)](https://fastapi.tiangolo.com/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
 
